@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <link rel="icon" href="data:," />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>TWS 动画合成台</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="./">TWS <span>STUDIO</span></a
+      ><span class="local">本机视频处理</span>
+    </header>
+    <main>
+      <section class="intro">
+        <div class="eyebrow">VIDEO + ANIMATION</div>
+        <h1>让耳机动画，融入你的画面。</h1>
+        <p>选一段视频，叠加透明素材，导出完整 MP4。</p>
+      </section>
+      <div class="workspace">
+        <aside>
+          <section class="card">
+            <h2>视频来源</h2>
+            <label class="upload" id="drop"
+              ><input id="file" type="file" accept="video/*" /><span
+                class="upload-icon"
+                >＋</span
+              ><strong>选择或拖入视频</strong
+              ><span id="filename">MP4、MOV、WebM 等可解码格式</span></label
+            >
+            <p id="videoInfo" class="muted">视频将在本机截取与编码。</p>
+          </section>
+          <section class="card">
+            <h2>动画与截取</h2>
+            <label>透明素材<select id="material"></select></label>
+            <div class="row">
+              <label
+                >截取起点 · 秒<input
+                  id="start"
+                  type="number"
+                  min="0"
+                  value="0"
+                  step="0.1" /></label
+              ><label
+                >动画时长 · 秒<input
+                  id="duration"
+                  type="number"
+                  min="0.5"
+                  max="60"
+                  value="5"
+                  step="0.1"
+              /></label>
+            </div>
+            <div class="stats">
+              <span id="frameCount">285 帧</span><span>1440 × 1400</span
+              ><span id="fps">57 fps</span>
+            </div>
+            <label
+              >视频适配<select id="fit">
+                <option value="cover">填满画面 · 居中裁切</option>
+                <option value="contain">完整显示 · 黑色补边</option>
+              </select></label
+            ><label class="check"
+              ><input id="audio" type="checkbox" checked />保留原视频声音</label
+            >
+            <p class="muted">
+              素材按完整画布叠加，保留原始透明度。时长改变会同步调整动画播放速度。
+            </p>
+          </section>
+          <button id="export" class="primary" disabled>生成并导出 MP4</button
+          ><progress id="progress" max="100" value="0" hidden></progress>
+          <p id="status" role="status">先选择一个视频开始。</p>
+          <a id="download" class="download" hidden>下载合成视频</a>
+        </aside>
+        <section class="preview card">
+          <div class="preview-head">
+            <h2>合成预览</h2>
+            <span id="time">0.00 / 5.00 s</span>
+          </div>
+          <div class="stage">
+            <canvas id="canvas" width="1440" height="1400"></canvas>
+            <div id="empty">
+              你的视频 + 透明耳机动画<span>1440 × 1400 · 原素材尺寸</span>
+            </div>
+          </div>
+          <div class="transport">
+            <button id="play" disabled>播放预览</button
+            ><input
+              id="scrub"
+              aria-label="预览进度"
+              type="range"
+              min="0"
+              max="5"
+              step="0.01"
+              value="0"
+            />
+          </div>
+          <p class="muted">预览随截取起点同步；导出使用原尺寸素材逐帧编码。</p>
+        </section>
+      </div>
+    </main>
+    <video id="video" muted playsinline preload="auto" hidden></video>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
